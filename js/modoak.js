@@ -51,9 +51,9 @@
   /* Hautaketa / Selección
      1) mota: trantsizio estokastikoa + oreka / tipo: transición estocástica + equilibrio
      2) eskala: jokalariari errepikatu gabe, puntu posibleak orekatuz / escala: sin repetir, equilibrando puntos */
-  function pick(p, shared, maxAcc, points, rnd) {
+  function pick(p, shared, maxAcc, points, allowed, rnd) {
     rnd = rnd || Math.random;
-    const pool = SCALES.filter(c => c.n <= maxAcc);
+    const pool = SCALES.filter(c => c.n <= maxAcc && (!allowed || allowed.includes(c.type)));
     const types = TYPES.map(t => t.id).filter(t => pool.some(c => c.type === t));
     const min = Math.min(...types.map(t => p.counts[t] || 0));
     const type = weighted(types, types.map(t =>

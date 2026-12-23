@@ -34,6 +34,12 @@ legend{float:left;width:100%}legend+*{clear:both}
 .pick:has(:checked){background:var(--main);color:var(--ink)}
 .pick:has(:focus-visible){outline:3px solid var(--deep);outline-offset:2px}
 .warn{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--ko);color:#fff;font-weight:600}
+.modes{display:grid;gap:8px 12px;grid-template-columns:auto repeat(3,minmax(0,1fr));margin-top:14px}
+.mode{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--soft);font-weight:600;cursor:pointer}
+.mode input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
+.mode:has(:checked){background:var(--main);color:var(--ink)}
+.speed>span{display:flex;align-items:center;gap:12px}
+input[type=range]{width:150px;min-height:44px;accent-color:var(--deep)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #playerList{display:grid;gap:8px;margin-bottom:12px}
 #playerList li{display:flex;align-items:center;gap:10px}
@@ -84,7 +90,7 @@ summary{font-weight:700;cursor:pointer}
 .solo .listen{font-size:1.5rem;min-height:130px;padding:0 44px;background:var(--main)}.solo .listen svg{width:80px;height:64px}
 kbd{font:700 1em "Familjen Grotesk",sans-serif;min-width:1.8em;height:1.8em;display:inline-grid;place-items:center;border-radius:6px;background:#fff;color:var(--ink)}
 .types{display:grid;gap:8px 14px;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:stretch}
-.grp{align-self:center;color:var(--soft);font-weight:600}
+.grp{grid-column:1;align-self:center;color:var(--soft);font-weight:600}
 .type{border-radius:10px;background:var(--bg);text-align:center;padding:7px 10px;transition:background .15s}
 .type.hit{background:var(--main)}
 .type.dimmed{opacity:.4}
@@ -134,7 +140,7 @@ kbd{font:700 1em "Familjen Grotesk",sans-serif;min-width:1.8em;height:1.8em;disp
   .wrap{padding-inline:12px}.cols{grid-template-columns:minmax(0,1fr)}.block,.stage{padding:16px 14px}
   .media{flex-direction:column;gap:10px}.side{flex:none;width:100%}#scaleImg{flex:none}
   .pick{font-size:.95rem;padding:36px 6px 12px}.pick svg{width:70px;height:40px}
-  .q{width:100%}.type .name{font-size:1rem}.type{padding:7px 4px}
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes .grp{grid-column:1/-1}.speed{flex-wrap:wrap}.q{width:100%}.type .name{font-size:1rem}.type{padding:7px 4px}
   .types:has(.dia){grid-template-columns:minmax(0,1fr)}
   .judge button{font-size:1.15rem}.modal{padding:24px 18px}
 }

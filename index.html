@@ -6,7 +6,7 @@
 <title>Modoak</title>
 <meta name="claude:search" content="Juego de clase para reconocer los modos naturales (jónico, dórico, frigio, lidio, mixolidio y eólico) en euskera y castellano. En cada turno aparece una escala en el pentagrama, como sonido o en un teclado; el jugador dice el modo y el profesor corrige con las teclas O (Ongi) y G (Gaizki). Tiene puntos, tiempo, ayuda opcional con los tonos y semitonos y tabla final. Aspecto moderno en tonos azules.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<link rel="stylesheet" href="css/estiloa.css?v=1">
+<link rel="stylesheet" href="css/estiloa.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -38,6 +38,13 @@
     <p class="warn" id="srcWarn" role="alert" hidden></p>
   </fieldset>
 
+  <fieldset class="block" id="modeBox">
+    <legend data-i18n="modesTitle"></legend>
+    <p class="hint" data-i18n="modesHint"></p>
+    <div class="modes" id="modes"></div>
+    <p class="warn" id="modeWarn" role="alert" hidden></p>
+  </fieldset>
+
   <div class="cols">
     <section class="block">
       <h2 data-i18n="players"></h2>
@@ -48,6 +55,7 @@
       <h2 data-i18n="settings"></h2>
       <label class="field"><span data-i18n="gameTime"></span><span><input type="number" id="setMinutes" min="1" max="90" value="5"> min</span></label>
       <label class="field"><span data-i18n="answerTime"></span><span><input type="number" id="setSeconds" min="5" max="120" value="20"> s</span></label>
+      <div class="field speed"><label for="setSpeed"><span data-i18n="speed"></span><br><span class="hint" id="speedOut"></span></label><span><input type="range" id="setSpeed" min="0.2" max="1" step="0.05" value="0.5"><button type="button" id="speedTest" class="btn soft small" data-i18n="speedTest"></button></span></div>
       <label class="field"><span data-i18n="maxAcc"></span><select id="setMaxAcc"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
       <label class="field"><span data-i18n="pts0"></span><input type="number" id="setP0" min="1" max="1000" value="50"></label>
       <label class="field"><span data-i18n="pts7"></span><input type="number" id="setP7" min="1" max="5000" value="100"></label>
@@ -117,8 +125,8 @@
 <div id="pauseOverlay" class="overlay" hidden><div class="modal"><h2 data-i18n="paused"></h2><button type="button" id="resumeBtn" class="btn big" data-i18n="resume"></button></div></div>
 <div id="quitOverlay" class="overlay" hidden><div class="modal"><h2 data-i18n="quitConfirm"></h2><button type="button" id="quitYes" class="btn" data-i18n="yes"></button> <button type="button" id="quitNo" class="btn soft" data-i18n="no"></button></div></div>
 
-<script src="js/modoak.js?v=1"></script>
-<script src="js/jokoa.js?v=1"></script>
+<script src="js/modoak.js?v=3"></script>
+<script src="js/jokoa.js?v=3"></script>
 <!-- GoatCounter: bisitak eta jarduera / visitas y actividad -->
 <script data-goatcounter="https://modoenjolasa.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
