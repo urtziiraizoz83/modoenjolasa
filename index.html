@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modoak</title>
+<meta name="claude:search" content="Juego de clase para reconocer los modos naturales (jónico, dórico, frigio, lidio, mixolidio y eólico) en euskera y castellano. En cada turno aparece una escala en el pentagrama, como sonido o en un teclado; el jugador dice el modo y el profesor corrige con las teclas O (Ongi) y G (Gaizki). Tiene puntos, tiempo, ayuda opcional con los tonos y semitonos y tabla final. Aspecto moderno en tonos azules.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/estiloa.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1 data-i18n="title">Modoak</h1>
+    <div class="lang" role="group" aria-label="Hizkuntza / Idioma">
+      <button type="button" data-lang="eu">Euskara</button>
+      <button type="button" data-lang="es">Castellano</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HASIERA / CONFIGURACIÓN ===== -->
+<main id="setup" class="screen wrap active">
+  <fieldset class="block" id="srcBox">
+    <legend data-i18n="srcTitle"></legend>
+    <p class="hint" data-i18n="srcHint"></p>
+    <div class="picks">
+      <label class="pick"><input type="checkbox" id="optImg">
+        <svg viewBox="0 0 72 40" aria-hidden="true"><path d="M4 8h64M4 14h64M4 20h64M4 26h64M4 32h64" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><ellipse cx="12" cy="32" rx="3.6" ry="2.7"/><ellipse cx="20" cy="29" rx="3.6" ry="2.7"/><ellipse cx="28" cy="26" rx="3.6" ry="2.7"/><ellipse cx="36" cy="23" rx="3.6" ry="2.7"/><ellipse cx="44" cy="20" rx="3.6" ry="2.7"/><ellipse cx="52" cy="17" rx="3.6" ry="2.7"/><ellipse cx="60" cy="14" rx="3.6" ry="2.7"/></g></svg>
+        <span data-i18n="srcImg"></span></label>
+      <label class="pick"><input type="checkbox" id="optSnd">
+        <svg viewBox="0 0 72 40" aria-hidden="true"><path d="M20 15h7l9-8v26l-9-8h-7z" fill="currentColor"/><path d="M42 14q5 6 0 12M47 9q10 11 0 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span data-i18n="srcSnd"></span></label>
+      <label class="pick"><input type="checkbox" id="optKbd">
+        <svg viewBox="0 0 72 40" aria-hidden="true"><path d="M8 5h56v30H8zM16 5v30M24 5v30M32 5v30M40 5v30M48 5v30M56 5v30" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 5h5v18h-5zM21.5 5h5v18h-5zM37.5 5h5v18h-5zM45.5 5h5v18h-5zM53.5 5h5v18h-5z" fill="currentColor"/></svg>
+        <span data-i18n="srcKbd"></span></label>
+    </div>
+    <p class="warn" id="srcWarn" role="alert" hidden></p>
+  </fieldset>
+
+  <div class="cols">
+    <section class="block">
+      <h2 data-i18n="players"></h2>
+      <ol id="playerList"></ol>
+      <button type="button" id="addPlayer" class="btn soft" data-i18n="addPlayer"></button>
+    </section>
+    <section class="block">
+      <h2 data-i18n="settings"></h2>
+      <label class="field"><span data-i18n="gameTime"></span><span><input type="number" id="setMinutes" min="1" max="90" value="5"> min</span></label>
+      <label class="field"><span data-i18n="answerTime"></span><span><input type="number" id="setSeconds" min="5" max="120" value="20"> s</span></label>
+      <label class="field"><span data-i18n="maxAcc"></span><select id="setMaxAcc"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
+      <label class="field"><span data-i18n="pts0"></span><input type="number" id="setP0" min="1" max="1000" value="50"></label>
+      <label class="field"><span data-i18n="pts7"></span><input type="number" id="setP7" min="1" max="5000" value="100"></label>
+      <table id="pointsTable"></table>
+      <p class="hint" id="factorLine"></p>
+    </section>
+  </div>
+
+  <section class="block">
+    <label class="switch"><input type="checkbox" id="optHelp"><span class="track"></span><span><b data-i18n="help"></b> <span class="hint" data-i18n="helpHint"></span></span></label>
+    <div id="helpPreview" class="types" hidden></div>
+  </section>
+
+  <p class="go"><button type="button" id="startBtn" class="btn big" data-i18n="start"></button></p>
+
+  <details class="block"><summary data-i18n="rules"></summary><ul id="rulesList"></ul></details>
+</main>
+
+<!-- ===== JOKOA / JUEGO ===== -->
+<main id="game" class="screen wrap">
+  <div class="bar">
+    <span class="clock"><span data-i18n="gameClock"></span> <strong id="gameClock">5:00</strong></span>
+    <span><span data-i18n="round"></span> <strong id="roundNo">1</strong></span>
+    <span id="lastRound" class="last" hidden data-i18n="lastRound"></span>
+    <span class="bar-btns">
+      <button type="button" id="soundBtn" class="btn soft small" aria-pressed="true"></button>
+      <button type="button" id="pauseBtn" class="btn soft small" data-i18n="pause"></button>
+      <button type="button" id="quitBtn" class="btn soft small" data-i18n="quit"></button>
+    </span>
+  </div>
+
+  <div class="arena">
+    <section class="stage">
+      <div class="head"><div class="turn"><span id="turnBadge" class="badge"></span><strong id="turnName"></strong><span class="q" data-i18n="question"></span></div>
+        <ol id="scoreBoard"></ol></div>
+      <div class="media" id="media">
+        <img id="scaleImg" alt="" width="1044" height="360">
+        <div class="side">
+          <div id="kbd"></div>
+          <button type="button" id="listenBtn" class="listen"><svg viewBox="16 4 40 32" aria-hidden="true"><path d="M20 15h7l9-8v26l-9-8h-7z" fill="currentColor"/><path d="M42 14q5 6 0 12M47 9q10 11 0 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n="listen"></span><kbd>E</kbd></button>
+        </div>
+      </div>
+      <div class="types" id="types"></div>
+      <div class="timer">
+        <div class="track-t"><div id="timerFill"></div></div>
+        <p><span><b id="timerSecs">15</b> s</span><span class="pp"><span data-i18n="possible"></span> <b id="possiblePts">0</b></span></p>
+      </div>
+      <div class="verdict">
+        <div class="judge" id="judge">
+          <button type="button" class="ok" id="okBtn"><kbd>O</kbd><span data-i18n="okBtn"></span></button>
+          <button type="button" class="ko" id="koBtn"><kbd>G</kbd><span data-i18n="koBtn"></span></button>
+        </div>
+        <div class="feedback" id="feedback" role="status" hidden><strong id="fbTitle"></strong><span id="fbName"></span><span id="fbLine"></span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== EMAITZAK / RESULTADOS ===== -->
+<main id="results" class="screen wrap">
+  <h2 class="winner" id="winner"></h2>
+  <ol id="ranking"></ol>
+  <p class="hint" id="resultsNote"></p>
+  <p class="go"><button type="button" id="againBtn" class="btn big" data-i18n="again"></button> <button type="button" id="homeBtn" class="btn soft" data-i18n="home"></button></p>
+</main>
+
+<div id="pauseOverlay" class="overlay" hidden><div class="modal"><h2 data-i18n="paused"></h2><button type="button" id="resumeBtn" class="btn big" data-i18n="resume"></button></div></div>
+<div id="quitOverlay" class="overlay" hidden><div class="modal"><h2 data-i18n="quitConfirm"></h2><button type="button" id="quitYes" class="btn" data-i18n="yes"></button> <button type="button" id="quitNo" class="btn soft" data-i18n="no"></button></div></div>
+
+<script src="js/modoak.js?v=1"></script>
+<script src="js/jokoa.js?v=1"></script>
+<!-- GoatCounter: bisitak eta jarduera / visitas y actividad -->
+<script data-goatcounter="https://modoenjolasa.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
